@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR — Gesture Core</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- HUD overlay -->
+  <div id="hud">
+    <!-- Vignette / scanlines -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Top status bar -->
+    <header class="hud-top">
+      <div class="hud-cluster left">
+        <div class="brand">
+          <div class="brand-text">
+            <div class="brand-line">DR</div>
+            <div class="brand-sub">GESTURE CORE</div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-cluster center">
+        <div class="status-pill" id="status-pill">
+          <span class="dot"></span><span id="status-text">INITIALIZING…</span>
+        </div>
+      </div>
+      <div class="hud-cluster right">
+        <span class="mode-tag" id="mode-name">SPHERE</span>
+      </div>
+    </header>
+
+    <!-- Decorative rings -->
+    <div class="hud-center">
+      <div class="rings">
+        <div class="ring ring-1">
+          <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+        </div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+        <div class="crosshair">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera preview: shows hand skeleton only, never the user's face. -->
+    <div id="camera-window">
+      <div class="cam-header">
+        <span class="cam-label">// HAND SCAN</span>
+        <span class="cam-rec">● ACTIVE</span>
+      </div>
+      <div class="cam-body">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="hand-overlay"></canvas>
+        <div class="cam-frame">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start gate -->
+    <div id="start-gate">
+      <div class="gate-box">
+        <div class="gate-title">DR</div>
+        <div class="gate-sub">GESTURE CORE</div>
+        <div class="gate-body">
+          <p>Allow camera access to engage the particle core.</p>
+        </div>
+        <button id="start-btn">▶ ENGAGE</button>
+        <div class="gate-foot">all processing runs locally · nothing uploaded</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
